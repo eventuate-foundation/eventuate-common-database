@@ -2,7 +2,6 @@
 
 export DATABASE=postgres-multi-arch
 export SPRING_PROFILES_ACTIVE=postgres
-export MICRONAUT_ENVIRONMENTS=postgres
 
 ./postgres/build-docker-postgres-multi-arch.sh
 ./postgres/build-docker-vanilla-postgres-multi-arch.sh

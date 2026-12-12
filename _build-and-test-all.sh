@@ -18,16 +18,16 @@ if [ "$1" = "--use-existing" ] ; then
 fi
 
 function gradlew() {
-  GRADLE_PROPERTIES="-P dbIdUsed=${DB_ID_USED:-false} -P useDbId=${USE_DB_ID:-false}"
-  if [ ! -z "$EVENTUATE_OUTBOX_ID" ] ; then
-      GRADLE_PROPERTIES="$GRADLE_PROPERTIES -P eventuateOutboxId=$EVENTUATE_OUTBOX_ID"
+  local gradle_properties=(-P "dbIdUsed=${DB_ID_USED:-false}" -P "useDbId=${USE_DB_ID:-false}")
+  if [ -n "$EVENTUATE_OUTBOX_ID" ] ; then
+      gradle_properties+=(-P "eventuateOutboxId=$EVENTUATE_OUTBOX_ID")
   fi
-  ./gradlew $GRADLE_PROPERTIES \
-  -P useJsonPayloadAndHeaders=${USE_JSON_PAYLOAD_AND_HEADERS:-false} $*
+  ./gradlew "${gradle_properties[@]}" \
+  -P "useJsonPayloadAndHeaders=${USE_JSON_PAYLOAD_AND_HEADERS:-false}" "$@"
 }
 
 function dockerCompose() {
-  gradlew -P removeContainers=true ${DATABASE//-}Compose${1}
+  gradlew -P removeContainers=true "${DATABASE//-}Compose${1}"
 }
 
 function dockerUp() {
@@ -43,8 +43,7 @@ function dockerDown() {
 function testJdbc() {
   dockerUp
   echo "RUNNING TESTS WITH USE_DB_ID=$USE_DB_ID DB_ID_USED=$DB_ID_USED"
-#  gradlew :eventuate-common-micronaut-data-jdbc:cleanTest :eventuate-common-micronaut-data-jdbc:test \
-#                     :eventuate-common-spring-jdbc:cleanTest :eventuate-common-spring-jdbc:test
+#  gradlew :eventuate-common-spring-jdbc:cleanTest :eventuate-common-spring-jdbc:test
 
   dockerDown
 }
