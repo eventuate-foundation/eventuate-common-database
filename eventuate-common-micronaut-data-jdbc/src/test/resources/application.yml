@@ -1,6 +1,0 @@
-datasources:
-  default:
-    url: jdbc:mysql://localhost/eventuate
-    username: mysqluser
-    password: mysqlpw
-    driverClassName: com.mysql.cj.jdbc.Driver
