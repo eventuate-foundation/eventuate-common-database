@@ -6,6 +6,11 @@ USE_EXISTING=
 
 set -e
 
+VARIANT=${1?"usage: $0 <variant> [--clean] [--use-existing]"}
+shift
+# Capitalised without Bash 4's ${VARIANT^}, so that it works with macOS's Bash 3.2
+VARIANT_TASK=test$(echo "${VARIANT:0:1}" | tr '[:lower:]' '[:upper:]')${VARIANT:1}
+
 GRADLE_OPTS=""
 
 if [ "$1" = "--clean" ] ; then
@@ -27,7 +32,7 @@ function gradlew() {
 }
 
 function dockerCompose() {
-  gradlew -P removeContainers=true "${DATABASE//-}Compose${1}"
+  gradlew -P removeContainers=true "${VARIANT}Compose${1}"
 }
 
 function dockerUp() {
@@ -64,7 +69,7 @@ echo ""
 
 dockerUp
 echo "RUNNING TESTS WITH USE_DB_ID=$USE_DB_ID DB_ID_USED=$DB_ID_USED"
-gradlew cleanTest build
+gradlew build -x test "$VARIANT_TASK"
 dockerDown
 
 export USE_DB_ID=true

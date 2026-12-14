@@ -17,11 +17,13 @@ dependencies {
 }
 
 test {
-    def  profile = System.env['SPRING_PROFILES_ACTIVE']
-    if (profile != null && profile != '' && profile != 'postgres') {
-        exclude '**/EventuateCommonReactive**'
-    }
-
     forkEvery 1
     useJUnitPlatform()
+}
+
+testVariants {
+    configureEach { variant, task ->
+        if (variant.database == 'mssql')
+            task.exclude '**/EventuateCommonReactive**'
+    }
 }

@@ -11,6 +11,7 @@ buildscript {
     dependencies {
         classpath "com.avast.gradle:gradle-docker-compose-plugin:$dockerComposePluginVersion"
         classpath "io.eventuate.plugins.gradle:eventuate-plugins-gradle-publish:$eventuatePluginsGradleVersion"
+        classpath "io.eventuate.plugins.gradle:eventuate-plugins-gradle-test-variants:$eventuatePluginsGradleVersion"
     }
     configurations.all {
         resolutionStrategy.cacheChangingModulesFor 0, 'seconds'
@@ -98,13 +99,13 @@ dockerCompose {
         removeContainers = project.ext.removeContainers.toBoolean()
     }
 
-    mysql8multiarch {
+    mysql8MultiArch {
         projectName = null
         useComposeFiles = ["docker-compose-mysql8-multi-arch.yml"]
         removeContainers = project.ext.removeContainers.toBoolean()
     }
 
-    postgresmultiarch {
+    postgresMultiArch {
         projectName = null
         useComposeFiles = ["docker-compose-postgres-multi-arch.yml"]
         removeContainers = project.ext.removeContainers.toBoolean()
@@ -133,6 +134,20 @@ dockerCompose {
       useComposeFiles = ["docker-compose-mssql.yml"]
       removeContainers = project.ext.removeContainers.toBoolean()
     }
+}
+
+apply plugin: "io.eventuate.plugins.gradle.testvariants.TestVariants"
+
+testVariants {
+    variant('mysql8') {
+        database 'mysql'
+        variant('MultiArch') {}
+    }
+    variant('postgres') {
+        database 'postgres'; environment SPRING_PROFILES_ACTIVE: 'postgres'
+        variant('MultiArch') {}
+    }
+    variant('mssql') { database 'mssql'; environment SPRING_PROFILES_ACTIVE: 'mssql' }
 }
 
 configurations.all {

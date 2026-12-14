@@ -8,6 +8,6 @@ export SPRING_PROFILES_ACTIVE=postgres
 
 docker pull localhost:5002/eventuate-postgres:multi-arch-local-build
 
-./_build-and-test-all.sh
+./_build-and-test-all.sh postgresMultiArch "$@"
 
 ./gradlew vanillapostgresComposeUp vanillapostgresComposeDown

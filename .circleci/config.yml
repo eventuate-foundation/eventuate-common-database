@@ -78,6 +78,7 @@ workflows:
           machine_image: ubuntu-2404:2024.11.1
           project_name: eventuate-common-database
           gradle_cache_command: ./gradlew testClasses aggregateJavaDocs
+          gradle_build_cache: true
           script: |
             docker context create tls-env
             docker buildx create tls-env --use
@@ -89,6 +90,7 @@ workflows:
           machine_image: ubuntu-2404:2024.11.1
           project_name: eventuate-common-database
           gradle_cache_command: ./gradlew testClasses aggregateJavaDocs
+          gradle_build_cache: true
           script: |
             docker context create tls-env
             docker buildx create tls-env --use
@@ -100,6 +102,7 @@ workflows:
           machine_image: ubuntu-2404:2024.11.1
           project_name: eventuate-common-database
           gradle_cache_command: ./gradlew testClasses aggregateJavaDocs
+          gradle_build_cache: true
           resource_class: arm.medium
           script: |
             docker context create tls-env
@@ -113,6 +116,7 @@ workflows:
           machine_image: ubuntu-2404:2024.11.1
           project_name: eventuate-common-database
           gradle_cache_command: ./gradlew testClasses aggregateJavaDocs
+          gradle_build_cache: true
           resource_class: arm.medium
           script: |
             docker context create tls-env
@@ -125,6 +129,7 @@ workflows:
           machine_image: ubuntu-2404:2024.11.1
           project_name: eventuate-common-database
           gradle_cache_command: ./gradlew testClasses aggregateJavaDocs
+          gradle_build_cache: true
           script: |
             . ./set-multi-arch-image-env-vars.sh
             ./build-and-test-all-mssql.sh
@@ -133,6 +138,7 @@ workflows:
           machine_image: ubuntu-2404:2024.11.1
           project_name: eventuate-common-database
           gradle_cache_command: ./gradlew testClasses aggregateJavaDocs
+          gradle_build_cache: true
           script: |
             . ./set-multi-arch-image-env-vars.sh
             ./build-and-test-all-postgres.sh
@@ -211,6 +217,7 @@ workflows:
           machine_image: ubuntu-2404:2024.11.1
           project_name: eventuate-common-database
           gradle_cache_command: ./gradlew testClasses aggregateJavaDocs
+          gradle_build_cache: true
           script: |
             . ./set-multi-arch-image-env-vars.sh
             ./build-and-test-all-mysql8-multi-arch.sh
@@ -222,6 +229,7 @@ workflows:
           machine_image: ubuntu-2404:2024.11.1
           project_name: eventuate-common-database
           gradle_cache_command: ./gradlew testClasses aggregateJavaDocs
+          gradle_build_cache: true
           script: |
             . ./set-multi-arch-image-env-vars.sh
             ./build-and-test-all-mysql8-multi-arch.sh
@@ -234,6 +242,7 @@ workflows:
           machine_image: ubuntu-2404:2024.11.1
           project_name: eventuate-common-database
           gradle_cache_command: ./gradlew testClasses aggregateJavaDocs
+          gradle_build_cache: true
           script: |
             . ./set-multi-arch-image-env-vars.sh
             ./build-and-test-all-postgres-multi-arch.sh
@@ -245,6 +254,7 @@ workflows:
           machine_image: ubuntu-2404:2024.11.1
           project_name: eventuate-common-database
           gradle_cache_command: ./gradlew testClasses aggregateJavaDocs
+          gradle_build_cache: true
           script: |
             . ./set-multi-arch-image-env-vars.sh
             ./build-and-test-all-postgres-multi-arch.sh

@@ -23,9 +23,12 @@ test {
     if (project.hasProperty("eventuateOutboxId"))
         systemProperty 'eventuate.outbox.id', eventuateOutboxId
 
-    def  profile = System.env['SPRING_PROFILES_ACTIVE']
-    if (profile != null || profile != '') {
-        exclude '**/MultipleOutboxEventuateCommonJdbcOperationsTest**'
-    }
+    exclude '**/MultipleOutboxEventuateCommonJdbcOperationsTest**'
     useJUnitPlatform()
+}
+
+testVariants {
+    configureEach { variant, task ->
+        task.exclude '**/MultipleOutboxEventuateCommonJdbcOperationsTest**'
+    }
 }

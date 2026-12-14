@@ -2,4 +2,4 @@
 
 export DATABASE=mysql8
 
-./_build-and-test-all.sh
+./_build-and-test-all.sh mysql8 "$@"

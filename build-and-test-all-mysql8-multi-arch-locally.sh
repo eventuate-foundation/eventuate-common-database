@@ -7,6 +7,6 @@ export DATABASE=mysql8-multi-arch
 
 docker pull localhost:5002/eventuate-mysql8:multi-arch-local-build
 
-./_build-and-test-all.sh
+./_build-and-test-all.sh mysql8MultiArch "$@"
 
  ./gradlew vanillamysql8ComposeUp vanillamysq8ComposeDown
