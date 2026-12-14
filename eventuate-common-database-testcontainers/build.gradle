@@ -14,10 +14,20 @@ task writeProperties(type: WriteProperties) {
 
 processResources.from(writeProperties)
 
+// The MS SQL Server container doesn't start on CircleCI's ARM machines
+def onCircleCiArm = System.getenv("CIRCLECI") != null && System.getProperty("os.arch").toLowerCase().contains("aarch64")
+
 test {
     systemProperty "eventuate.common.database.version", version
-    if (System.getenv("CIRCLECI") != null && System.getProperty("os.arch").toLowerCase().contains("aarch64")) {
+    if (onCircleCiArm) {
         exclude '**/EventuateVanillaMsSqlContainerTest.class'
     }
     useJUnitPlatform()
+}
+
+testVariants {
+    configureEach { variant, task ->
+        if (onCircleCiArm)
+            task.exclude '**/EventuateVanillaMsSqlContainerTest.class'
+    }
 }
